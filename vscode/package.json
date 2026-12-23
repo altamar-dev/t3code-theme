@@ -1,0 +1,27 @@
+{
+	"name": "altamar-theme",
+	"displayName": "Altamar",
+	"description": "Deep navy and periwinkle, in dark and light. For VS Code editors and T3 Code.",
+	"version": "1.0.0",
+	"publisher": "altamar",
+	"license": "MIT",
+	"icon": "icon.png",
+	"files": ["themes", "icon.png", "README.md", "CHANGELOG.md", "LICENSE"],
+	"galleryBanner": { "color": "#0e1536", "theme": "dark" },
+	"homepage": "https://github.com/altamar-dev/t3code-theme#readme",
+	"bugs": { "url": "https://github.com/altamar-dev/t3code-theme/issues" },
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/altamar-dev/t3code-theme.git",
+		"directory": "vscode"
+	},
+	"engines": { "vscode": "^1.75.0" },
+	"categories": ["Themes"],
+	"keywords": ["theme", "color-theme", "dark", "light", "navy", "t3code"],
+	"contributes": {
+		"themes": [
+			{ "label": "Altamar Dark", "uiTheme": "vs-dark", "path": "./themes/altamar-dark-color-theme.json" },
+			{ "label": "Altamar Light", "uiTheme": "vs", "path": "./themes/altamar-light-color-theme.json" }
+		]
+	}
+}

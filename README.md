@@ -1,0 +1,79 @@
+# Altamar for T3 Code
+
+Deep navy, periwinkle light, and a small pixel ship sailing across your sidebar. By [Altamar](https://altamar.dev).
+
+![Altamar in dark mode](assets/screenshot-dark.png)
+
+## Install
+
+1. Download [**Altamar.json**](https://github.com/altamar-dev/t3code-theme/releases/latest/download/Altamar.json).
+2. In [T3 Code](https://t3.codes), open **Settings → Appearance → Add theme**.
+3. Drop the file in and select **Altamar**.
+
+Dark and light come in the same file and follow your appearance setting.
+
+<details>
+<summary>Install from the terminal</summary>
+
+On the machine that runs your T3 Code server:
+
+```sh
+curl -LO https://github.com/altamar-dev/t3code-theme/releases/latest/download/Altamar.json
+t3 theme set ./Altamar.json --id altamar
+```
+
+This sets the theme for the whole environment. T3 Code currently [drops code highlighting colors](https://github.com/pingdotgg/t3code/issues/49189) from themes set this way, so use **Add theme** if you want those.
+
+</details>
+
+## Light mode
+
+![Altamar in light mode](assets/screenshot-light.png)
+
+## The ship
+
+Dithered pixel art, with a night scene for dark mode and a day scene for light. It stays behind the sidebar header, clear of the search row and buttons, and the sea stretches with the sidebar.
+
+![The sidebar ship in dark and light](assets/sidebar.png)
+
+## In your editor
+
+The same colors, without the ship, for VS Code, Cursor, VSCodium and Windsurf. Download [**altamar-theme.vsix**](https://github.com/altamar-dev/t3code-theme/releases/latest/download/altamar-theme.vsix), then run **Extensions: Install from VSIX** from the command palette.
+
+![Altamar Dark and Altamar Light in the editor](assets/editor.png)
+
+## Palette
+
+![Altamar palette](assets/palette.svg)
+
+| | Dark | Light |
+| --- | --- | --- |
+| Background | `#0a0d1f` | `#f2f3f7` |
+| Sidebar | `#0e1536` | `#edeffa` |
+| Messages | `#222c63` | `#dde1ff` |
+| Accent, keywords | `#8e9bff` | `#2a3a9e` |
+| Functions | `#b4bdff` | `#4450c4` |
+| Types | `#7cd3f7` | `#0b6a8a` |
+| Strings | `#8ee6b8` | `#1b7a45` |
+| Numbers | `#ffd58a` | `#8a5300` |
+| Tags, errors | `#ff9a94` | `#b3261e` |
+| Parameters | `#e8c9ff` | `#7a3a96` |
+
+Code colors have at least 4.5:1 contrast against the background in both modes.
+
+## Build it yourself
+
+You need [Bun](https://bun.sh).
+
+```sh
+bun run build     # Altamar.json and the VS Code themes
+bun run package   # dist/altamar-theme.vsix
+```
+
+Edit the colors in [`src/palette.json`](src/palette.json), the sidebar styles in [`src/sidebar.css`](src/sidebar.css) and the art in [`src/art`](src/art). `Altamar.json` and `vscode/themes` are generated, so don't edit them by hand.
+
+## License
+
+[MIT](LICENSE). The Altamar name and logo belong to Altamar and aren't covered by the license.
+
+This is a community theme, not affiliated with T3 Code.

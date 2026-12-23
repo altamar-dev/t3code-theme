@@ -1,0 +1,13 @@
+{
+	"name": "t3code-theme",
+	"version": "1.0.0",
+	"private": true,
+	"description": "Altamar theme for T3 Code and VS Code editors",
+	"license": "MIT",
+	"type": "module",
+	"packageManager": "bun@1.4.5",
+	"scripts": {
+		"build": "bun scripts/build.mjs",
+		"package": "bun run build && mkdir -p dist && cd vscode && bunx @vscode/vsce package --no-dependencies --out ../dist/altamar-theme.vsix"
+	}
+}

@@ -1,0 +1,5 @@
+::selection { background: #7480e6; color: #0a0d1f; }
+/* Altamar sidebar: ship and moon over a repeating sea, above T3's own surface grain. */
+.dark [data-slot="sidebar-inner"] { background-image: url("{{dark-ship}}"), url("{{dark-sea}}"), var(--surface-grain, none) !important; }
+:root:not(.dark) [data-slot="sidebar-inner"] { background-image: url("{{light-ship}}"), url("{{light-sea}}"), var(--surface-grain, none) !important; }
+[data-slot="sidebar-inner"] { background-repeat: no-repeat, repeat-x, repeat !important; background-position: right 6px top, right top, 0 0 !important; background-size: 86px 80px, 320px 80px, var(--surface-grain-size, auto) !important; image-rendering: pixelated; }
