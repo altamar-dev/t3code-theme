@@ -38,7 +38,9 @@ Dithered pixel art, with a night scene for dark mode and a day scene for light. 
 
 ## In your editor
 
-The same colors, without the ship, for VS Code, Cursor, VSCodium and Windsurf. Download [**altamar-theme.vsix**](https://github.com/altamar-dev/t3code-theme/releases/latest/download/altamar-theme.vsix), then run **Extensions: Install from VSIX** from the command palette.
+The same colors, without the ship, for VS Code, Cursor, VSCodium and Windsurf. Get it from [**Open VSX**](https://open-vsx.org/extension/altamar/altamar-theme), or download [altamar-theme.vsix](https://github.com/altamar-dev/t3code-theme/releases/latest/download/altamar-theme.vsix) and run **Extensions: Install from VSIX** from the command palette.
+
+You can also find it by searching for Altamar under **Add theme** in T3 Code. That version has the colors only, so use `Altamar.json` if you want the ship.
 
 ![Altamar Dark and Altamar Light in the editor](assets/editor.png)
 
