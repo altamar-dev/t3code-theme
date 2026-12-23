@@ -6,11 +6,11 @@ Deep navy, periwinkle light, and a small pixel ship sailing across your sidebar.
 
 ## Install
 
-1. Download [**Altamar.json**](https://github.com/altamar-dev/t3code-theme/releases/latest/download/Altamar.json).
+1. Download [**Altamar.json**](https://github.com/altamar-dev/t3code-theme/releases/latest/download/Altamar.json), or [**Altamar-No-Ship.json**](https://github.com/altamar-dev/t3code-theme/releases/latest/download/Altamar-No-Ship.json) for a plain sidebar.
 2. In [T3 Code](https://t3.codes), open **Settings → Appearance → Add theme**.
-3. Drop the file in and select **Altamar**.
+3. Drop the file in and select **Altamar** or **Altamar No Ship**.
 
-Dark and light come in the same file and follow your appearance setting.
+Each file has dark and light, and follows your appearance setting.
 
 <details>
 <summary>Install from the terminal</summary>
@@ -36,11 +36,17 @@ Dithered pixel art, with a night scene for dark mode and a day scene for light. 
 
 ![The sidebar ship in dark and light](assets/sidebar.png)
 
+### Without the ship
+
+Altamar No Ship has the same colors and code highlighting, with a plain sidebar. You can add both and switch between them.
+
+![Altamar No Ship in dark and light](assets/no-ship.png)
+
 ## In your editor
 
 The same colors, without the ship, for VS Code, Cursor, VSCodium and Windsurf. Get it from [**Open VSX**](https://open-vsx.org/extension/altamar/altamar-theme), or download [altamar-theme.vsix](https://github.com/altamar-dev/t3code-theme/releases/latest/download/altamar-theme.vsix) and run **Extensions: Install from VSIX** from the command palette.
 
-You can also find it by searching for Altamar under **Add theme** in T3 Code. That version has the colors only, so use `Altamar.json` if you want the ship.
+You can also find it by searching for Altamar under **Add theme** in T3 Code. That version has the colors only, so use `Altamar.json` if you want the ship. The message bubbles also come out grey there, and `Altamar-No-Ship.json` keeps them periwinkle.
 
 ![Altamar Dark and Altamar Light in the editor](assets/editor.png)
 
@@ -68,11 +74,11 @@ Code colors have at least 4.5:1 contrast against the background in both modes.
 You need [Bun](https://bun.sh).
 
 ```sh
-bun run build     # Altamar.json and the VS Code themes
+bun run build     # the T3 Code and VS Code themes
 bun run package   # dist/altamar-theme.vsix
 ```
 
-Edit the colors in [`src/palette.json`](src/palette.json), the sidebar styles in [`src/sidebar.css`](src/sidebar.css) and the art in [`src/art`](src/art). `Altamar.json` and `vscode/themes` are generated, so don't edit them by hand.
+Edit the colors in [`src/palette.json`](src/palette.json), the sidebar styles in [`src/sidebar.css`](src/sidebar.css) and the art in [`src/art`](src/art). `Altamar.json`, `Altamar-No-Ship.json` and `vscode/themes` are generated, so don't edit them by hand.
 
 ## License
 

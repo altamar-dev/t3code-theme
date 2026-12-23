@@ -1,4 +1,4 @@
-// Builds Altamar.json (T3 Code) and vscode/themes/*.json from src/. Usage: bun run build
+// Builds Altamar.json and Altamar-No-Ship.json (T3 Code) and vscode/themes/*.json from src/. Usage: bun run build
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
@@ -7,8 +7,9 @@ const read = (path) => readFileSync(root + path);
 const write = (path, value) => writeFileSync(root + path, JSON.stringify(value, null, '\t') + '\n');
 const { ui, syntax, ansi } = JSON.parse(read('src/palette.json'));
 
-// T3 Code: colors, code highlighting and the sidebar art in one file.
-const css = read('src/sidebar.css')
+// T3 Code: colors, code highlighting and, in the main theme, the sidebar art.
+const base = read('src/base.css').toString().trim();
+const sidebar = read('src/sidebar.css')
 	.toString()
 	.trim()
 	.replace(/\{\{([\w-]+)\}\}/g, (_, name) => `data:image/png;base64,${read(`src/art/${name}.png`).toString('base64')}`);
@@ -42,16 +43,19 @@ const t3Syntax = (s) => ({
 	'text.literal': { color: s.string }
 });
 
-write('Altamar.json', {
+const t3Theme = (id, name, css) => ({
 	version: 1,
-	id: 'altamar',
-	name: 'Altamar',
+	id,
+	name,
 	appearance: 'dark',
 	colors: ui.dark,
 	variants: { light: ui.light },
 	syntax: { dark: t3Syntax(syntax.dark), light: t3Syntax(syntax.light) },
 	css
 });
+
+write('Altamar.json', t3Theme('altamar', 'Altamar', `${base}\n${sidebar}`));
+write('Altamar-No-Ship.json', t3Theme('altamar-no-ship', 'Altamar No Ship', base));
 
 // VS Code family: colors and highlighting only.
 const ANSI = ['Black', 'Red', 'Green', 'Yellow', 'Blue', 'Magenta', 'Cyan', 'White'];
@@ -223,4 +227,4 @@ function vscodeTheme(mode) {
 
 write('vscode/themes/altamar-dark-color-theme.json', vscodeTheme('dark'));
 write('vscode/themes/altamar-light-color-theme.json', vscodeTheme('light'));
-console.log('Built Altamar.json and 2 VS Code themes');
+console.log('Built 2 T3 Code themes and 2 VS Code themes');
